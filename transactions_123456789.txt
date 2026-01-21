@@ -1,0 +1,7 @@
+2026-01-21 18:27:02 | Account created with balance: Shs. 1000.0
+2026-01-21 18:27:19 | Checked balance: Shs. 1000.0
+2026-01-21 18:27:25 | Deposited: Shs. 100000.0
+2026-01-21 18:27:41 | Deposited: Shs. 955000.0
+2026-01-21 18:27:43 | Checked balance: Shs. 1056000.0
+2026-01-21 18:27:51 | Withdrew: Shs. 200000.0
+2026-01-21 18:27:53 | Checked balance: Shs. 856000.0
