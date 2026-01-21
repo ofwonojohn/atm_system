@@ -22,12 +22,29 @@ public class ATM {
             return;
         }
 
-        System.out.print("Enter PIN: ");
-        int enteredPin = scanner.nextInt();
+        int attempts = 0;
+        boolean authenticated = false;
 
-        if (!account.validatePin(enteredPin)) {
-            System.out.println("Incorrect PIN.");
-            return;
+        // PIN attempt limit = 3
+        while (attempts < 3) {
+            System.out.print("Enter PIN: ");
+            int enteredPin = scanner.nextInt();
+
+            if (account.validatePin(enteredPin)) {
+                authenticated = true;
+                break;
+            } else {
+                attempts++;
+                System.out.println(
+                    "Incorrect PIN. Attempts left: " + (3 - attempts)
+                );
+            }
+        }
+
+        // Failed all attempts
+        if (!authenticated) {
+            System.out.println("Too many incorrect PIN attempts. Session ended.");
+            return; // logout → attempts reset next time
         }
 
         int choice;
@@ -36,7 +53,8 @@ public class ATM {
             System.out.println("1. Check Balance");
             System.out.println("2. Deposit");
             System.out.println("3. Withdraw");
-            System.out.println("4. Exit");
+            System.out.println("4. Transaction History");
+            System.out.println("5. Exit");
             System.out.print("Choose an option: ");
             choice = scanner.nextInt();
 
@@ -53,11 +71,16 @@ public class ATM {
                     account.withdraw(scanner.nextDouble());
                     break;
                 case 4:
+                    account.printTransactionHistory();
+                case 5:
                     System.out.println("Thank you for using the ATM.");
                     break;
                 default:
                     System.out.println("Invalid choice.");
             }
-        } while (choice != 4);
+
+        } while (choice != 5);
+
+    
     }
 }
